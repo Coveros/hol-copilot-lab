@@ -11,7 +11,7 @@ By the end of this exercise, you will be able to:
 - Create a `dev-qa-ag` Custom Agent linked to the `dev-qa` Skill.
 - Use agent tools and least-privilege configuration for specialized work.
 - Connect implementation and testing through explicit delegation to another Agent.
-- Use the Contact Us Issue from Exercise 5 as an end-to-end implementation task.
+- Use the Contact Us Issue or an approved improvement to existing Contact Us functionality as an end-to-end task.
 - Review, test, and validate work produced by specialized Agents.
 
 ## Prerequisite: Exercise 8
@@ -77,7 +77,7 @@ This Agent is responsible for unit tests. It loads the `dev-qa` Skill and must n
 
 ### Step 1: Generate the Agent
 
-Open Copilot Chat in Agent mode and use the `/create-agent` command, or create a workspace Custom Agent from the Agent Customizations editor. Ask Copilot:
+In a Copilot session, select **Agent** and choose **Interactive** in the agent mode control. Use `/create-agent`, or create a workspace Custom Agent from the Agent Customizations editor. Ask Copilot:
 
 ```text
 /create-agent Create a workspace Custom Agent named "dev-qa-ag" in .github/agents/dev-qa-ag.agent.md for The Daily Harvest project.
@@ -88,7 +88,7 @@ The Agent is a unit-testing specialist and must:
 - Work with Vitest, React Testing Library, user-event, and the jsdom setup in eCommApp/src/test/setup.ts.
 - Create, review, update, or delete unit tests for React components and report the scenarios covered.
 - Run focused tests or npm run test:run after test changes.
-- Never modify production files under eCommApp/src/components, eCommApp/src/context, or eCommApp/src/utils.
+- Never modify production files under eCommApp/src/components, eCommApp/src/context, or eCommApp/src/utils; test files in those directories are in scope.
 - If a test exposes a production bug, report it and ask for a separate frontend change instead of editing production code.
 - Return a concise report with files changed, tests run, results, and remaining risks.
 
@@ -120,7 +120,7 @@ Confirm that the Agent loads the `dev-qa` Skill and does not propose production 
 
 ## Exercise 9.2 - Create the `dev-front-ag` Agent
 
-This Agent owns production frontend changes and uses the `dev-front` Skill. It will implement the Contact Us functionality from Exercise 5.
+This Agent owns production frontend changes and uses the `dev-front` Skill. It will work on the Contact Us functionality from Exercise 5 or an approved improvement if that functionality already exists.
 
 ### Step 1: Generate the Agent
 
@@ -136,7 +136,7 @@ The Agent is a React frontend specialist and must:
 - Follow the existing React, TypeScript, React Router, CartContext, component, and CSS patterns.
 - Implement accessible, responsive UI with semantic HTML, keyboard-friendly interactions, and clear user-visible states.
 - Review the requested behavior and acceptance criteria before editing.
-- Keep the Contact Us modal in a separate component and connect it through the existing header menu.
+- Follow the approved frontend task and preserve existing behavior outside its scope.
 - Do not create, rewrite, delete, or execute unit tests as part of the frontend implementation. Delegate all unit-test responsibility to dev-qa-ag.
 - Review the diff and run the relevant build, lint, or validation commands before reporting completion.
 - Return a concise report with the plan, files changed, validation performed, and remaining risks.
@@ -153,7 +153,7 @@ Open `.github/agents/dev-front-ag.agent.md` and verify:
 - `name` is exactly `dev-front-ag`;
 - `description` identifies frontend implementation tasks;
 - the body references `.github/skills/dev-front/SKILL.md`;
-- the Contact Us requirements are clear;
+- the Agent follows the approved task and its acceptance criteria without duplicating an existing feature;
 - `agents: [dev-qa-ag]` is the only delegation permission;
 - `agent` is included in `tools` and `agents: [dev-qa-ag]` restricts delegation to the QA Agent;
 - `handoffs` is not present;
@@ -162,13 +162,13 @@ Open `.github/agents/dev-front-ag.agent.md` and verify:
 
 ## Exercise 9.3 - Verify the Agent and Skill Connection
 
-Before implementing the feature, test the Agent with a read-only request, seclect the dev-front-ag and write the prompt bellow:
+Before implementing the task, select `dev-front-ag` and test it with a read-only request:
 
 ```text
-Inspect eCommApp/src/components/Header.tsx and the current routes. Explain where a Contact Us entry and modal component should be connected. Do not edit files.
+Inspect eCommApp/src/components/Header.tsx, the current routes, and any existing Contact Us functionality. Explain where a Contact Us entry and modal are connected or should be connected. Do not edit files.
 ```
 
-Check the response and references. The Agent should use the `dev-front` workflow, inspect the existing header and routing patterns, and identify the smallest set of files needed.
+Check the response and references. The Agent should use the `dev-front` workflow, inspect the existing header and routing patterns, and identify relevant files without assuming the feature is missing.
 
 The connection should be visible in the Agent definition, not only in the prompt you typed:
 
@@ -179,18 +179,18 @@ The connection should be visible in the Agent definition, not only in the prompt
 
 ## Exercise 9.4 - Retrieve the Contact Us Issue
 
-The implementation task is the same Contact Us functionality introduced in Exercise 5. First, retrieve the Issue with the GitHub MCP Server so the Agent works from the actual repository context.
+The task builds on the Contact Us functionality introduced in Exercise 5. First, inspect the code and retrieve the Issue, if available, so the Agent works from the actual repository context.
 
-1. Open Copilot Chat in Agent mode.
+1. In a Copilot session, select **Agent** and choose **Interactive**.
 2. Ask Copilot to retrieve the Issue created during Exercise 5:
 
    ```text
-   Using the GitHub MCP Server, find the open Issue for the Contact Us page created in Exercise 5. Read and display its title, description, and acceptance criteria. Do not modify the Issue or any files.
+   Using the GitHub MCP Server, find the Issue for the Contact Us page created in Exercise 5, whether open or closed. Read and display its title, description, and acceptance criteria. Inspect the current code for the feature. Do not modify the Issue or any files.
    ```
 
-3. Review the retrieved Issue and copy its requirements into the implementation prompt.
+3. Review the Issue and current implementation. If MCP or the Issue is unavailable, inspect the code directly or ask Copilot to inspect it without MCP. If Contact Us is absent, use the Issue requirements or fallback below. If it already exists, choose and approve one small, unimplemented improvement with clear acceptance criteria; preserve the existing functionality. If no improvement is warranted, choose another focused frontend task and define its acceptance criteria. Use the same frontend-to-QA delegation workflow for either path.
 
-If the Issue is not available, use this fallback User Story:
+If the Issue is not available and Contact Us is absent, use this fallback User Story:
 
 ```text
 Only put this information in your context.
@@ -213,12 +213,12 @@ When the user clicks "Submit", a pop-up should display the message "Thank you fo
 - The modal should be centered in the browser.
 ```
 
-## Exercise 9.5 - Implement Contact Us with `dev-front-ag`
+## Exercise 9.5 - Implement the Approved Task with `dev-front-ag`
 
-Select `dev-front-ag` and provide the Issue or fallback User Story:
+Select `dev-front-ag` and provide the approved task. If Contact Us is absent, use the Issue or fallback User Story and the following prompt:
 
 ```text
-Using the Contact Us Issue above, implement the feature in this React and Vite project.
+Using the Contact Us Issue or fallback User Story above, implement the feature in this React and Vite project.
 
 Acceptance criteria:
 - Add a Contact Us entry to the existing header menu.
@@ -235,11 +235,24 @@ Acceptance criteria:
 Before editing, inspect the Header component, App routing, existing modal components, and CSS conventions. Explain the planned files and behavior first. Then implement the smallest complete change, review the diff, and run the relevant validation commands.
 ```
 
+If Contact Us already exists, use this prompt instead, replacing the placeholders with your approved improvement and its acceptance criteria:
+
+```text
+Improve the existing Contact Us functionality: [approved improvement].
+
+Acceptance criteria:
+[list the approved criteria]
+
+Inspect the existing implementation and tests first. Preserve existing behavior outside the approved improvement; do not create a duplicate Contact Us feature. Explain the planned files and behavior first, then implement the smallest complete change, review the diff, and run the relevant frontend validation commands.
+```
+
+For another approved frontend task, adapt the second prompt with that task and its criteria.
+
 Observe the workflow:
 
 1. `dev-front-ag` loads the `dev-front` Skill.
 2. The Agent identifies the existing header, route, modal, and style patterns.
-3. The Agent implements the feature without duplicating QA instructions.
+3. The Agent implements the approved task without duplicating QA instructions.
 4. You review the proposed changes and the diff.
 5. The Agent invokes `dev-qa-ag` through the `agent` tool after implementation and frontend validation, then waits for the QA result.
 
@@ -266,10 +279,9 @@ npm run build
 
 Review the final result:
 
-- Does the Contact Us entry work from the existing header?
-- Is the modal a separate, centered component?
-- Are the form states and confirmation message correct?
-- Are the inputs cleared at the expected times?
+- Does the result satisfy the approved task and acceptance criteria without duplicating existing functionality?
+- If Contact Us was created, does the entry work from the header, is the modal separate and centered, and are the form, confirmation, and clearing behaviors correct?
+- If an existing feature was improved, does its previous behavior still work outside the approved change?
 - Are tests focused on observable behavior?
 - Did the Agents avoid unrelated changes?
 
@@ -298,7 +310,7 @@ Before completing this exercise, confirm that:
 - `.github/agents/dev-front-ag.agent.md` exists and references `.github/skills/dev-front/SKILL.md`.
 - `.github/agents/dev-qa-ag.agent.md` exists and references `.github/skills/dev-qa/SKILL.md`.
 - Both Agents have clear descriptions and appropriate tool lists.
-- `dev-front-ag` implemented the Contact Us functionality from the Issue or fallback story.
+- `dev-front-ag` implemented the approved Contact Us task or alternative improvement without duplicating existing functionality.
 - The delegation through `agent` to `dev-qa-ag` was invoked and its test result was included.
 - Tests and project checks were run, and failures were reported or fixed.
 - The final diff contains no unrelated changes.
@@ -308,7 +320,7 @@ Before completing this exercise, confirm that:
 1. What does an Agent add beyond the reusable workflow in a Skill?
 2. What are the trade-offs of automatic delegation here, and where should the human review the combined result?
 3. How did least-privilege tools affect the safety of each Agent?
-4. Which parts of the Contact Us feature belonged to `dev-front-ag`, and which belonged to `dev-qa-ag`?
+4. Which parts of your approved task belonged to `dev-front-ag`, and which belonged to `dev-qa-ag`?
 5. How could you create a read-only review Agent for a future workflow?
 
 ## Key Takeaways

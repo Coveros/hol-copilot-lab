@@ -85,7 +85,7 @@ The first Skill will specialize in unit testing React components in this reposit
 
 ### Step 1: Ask Copilot to create the Skill
 
-Open Copilot Chat in Agent mode and ask it to create the Skill. Describe the requirements instead of pasting a finished `SKILL.md`:
+In a Copilot session, select **Agent** and choose **Interactive** in the agent mode control. Ask it to create the Skill, describing the requirements instead of pasting a finished `SKILL.md`:
 
 ```text
 /create-skill Create a repository Skill named "dev-qa" in .github/skills/dev-qa/SKILL.md for the The Daily Harvest project.
@@ -140,7 +140,7 @@ The second Skill will specialize in frontend development. It is the companion to
 
 ### Step 1: Ask Copilot to create the Skill
 
-In Agent mode, ask Copilot:
+With Agent + Interactive, ask Copilot:
 
 ```text
 /create-skill Create a repository Skill named "dev-front" in .github/skills/dev-front/SKILL.md for the The Daily Harvest project.

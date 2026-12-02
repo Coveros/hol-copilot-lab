@@ -6,6 +6,7 @@
 
 By the end of this exercise, you will:
 - Use GitHub Copilot Chat in "Ask" mode to understand unfamiliar codebases
+- Distinguish agent selection, agent modes, and tool permissions in Copilot Chat
 - Learn how to efficiently navigate and analyze project structure with AI assistance
 - Understand how to identify build processes, testing frameworks, and dependencies
 - Develop strategies for onboarding to new projects using GitHub Copilot
@@ -22,13 +23,44 @@ As a modern developer, you'll leverage GitHub Copilot Chat to accelerate your on
 
 ## 🤖 Introduction to GitHub Copilot Chat
 
-GitHub Copilot Chat is an AI-powered conversational interface that helps you understand code, generate implementations, and solve development challenges. There are several modes to interact with GitHub Copilot:
+GitHub Copilot Chat is an AI-powered conversational interface that helps you understand code, generate implementations, and solve development challenges. In a **Copilot** session, the chat controls separate three choices: the agent you interact with, how the agent works, and when its tool calls need approval.
 
-| Mode | Purpose | Best For |
-|------|---------|----------|
-| **Ask** | Get explanations and answers about code | Understanding existing code, learning new concepts |
-| **Plan** | Analyze a task and create an implementation plan without making changes | Planning features, refactoring, and tests |
-| **Agent** | Delegate complex tasks to AI for execution | Multi-file changes, implementation, and architectural decisions |
+> **Note:** Controls and available options can vary with your VS Code version, session target, and organization settings. The descriptions below follow the **Copilot** session experience; other session targets may organize these options differently.
+
+### 1. Choose an agent
+
+Use the agent selector below the chat input to choose between:
+
+| Agent | Purpose | Best for |
+|-------|---------|----------|
+| **Ask** | Answers questions and explores the codebase using read-only tools, without changing project files. | Understanding existing code and learning new concepts. |
+| **Agent** | Works on tasks using tools and can implement and validate changes. | Fixes, features, tests, and multi-file changes. |
+
+The selector can also offer **Configure Custom Agents** for specialized workflows. This lab focuses on the built-in options.
+
+### 2. Choose how the agent works
+
+When using **Agent** in a Copilot session, open the **Agent mode** control to choose a workflow:
+
+| Agent mode | Purpose | Best for |
+|------------|---------|----------|
+| **Interactive** | Collaborate with the agent step by step, guiding it through the task. | Changes where you want to provide frequent feedback. |
+| **Plan** | Research the task and prepare a plan for review before implementation. | Clarifying requirements, identifying affected files, and planning tests. |
+| **Autopilot** | Let the agent continue working across turns until it determines the task is complete, within the selected permissions. | Well-defined tasks where you want more autonomous execution. |
+
+Review and refine a plan before choosing whether to implement it. You can also start the dedicated planning workflow with `/plan`. Planning and approving tool actions are separate decisions. See [Plan work with agents](https://code.visualstudio.com/docs/agents/run/planning).
+
+### 3. Choose tool permissions
+
+Open the **Permissions** control to decide when Copilot should ask you to review tool calls:
+
+| Permission level | How approvals work |
+|------------------|--------------------|
+| **Manual permissions** | Requests review for actions not already approved by the runtime, a rule, or a saved approval. Not every action necessarily prompts. |
+| **Assisted permissions** | Uses a model to assess proposed actions and request review when needed. This assessment can make mistakes. |
+| **Allow all** | Skips ordinary tool confirmations, including for potentially destructive actions. Use only in a trusted environment and understand the risks. |
+
+**Sandboxing for terminal**, when available, separately restricts which files and network destinations terminal commands can access. Permissions determine when an action needs approval; sandboxing limits access even when an action is approved. Autopilot does not itself grant permissions or bypass sandbox restrictions. Review commands and their targets before approving them, and follow your organization's policies. For this lab, keep **Manual permissions** unless your instructor or organization directs otherwise. See [Manage approvals and permissions](https://code.visualstudio.com/docs/agents/run/approvals).
 
 For exploring an unfamiliar codebase, **Ask mode** is ideal because it allows you to:
 - Query specific files or code patterns without making changes
@@ -50,7 +82,23 @@ Different models excel at different types of tasks. For detailed information abo
 - Some prioritize **speed for quick responses**
 - Others focus on **detailed explanations and accuracy**
 
-GitHub is now also offering a new auto model selection feature within Visual Studio Code that automatically chooses the best model for your specific task based on context and requirements. This can help streamline your workflow by ensuring you're always using the most suitable AI model without manual selection. More information can be found here: [Auto Model Selection](https://docs.github.com/copilot/concepts/auto-model-selection).  
+### Copilot Fusion and automatic model selection
+
+Instead of choosing an individual model, you can select **Copilot Fusion** from the model selector when it is available. Fusion is a model routing and orchestration system, not a single AI model. It chooses models and an execution pattern for the task and presents one final response. Depending on the task and effort level, it may use one model or coordinate multiple models—for example, to draft, review, and revise a solution.
+
+The effort level shown next to Fusion controls the trade-off between capability, speed, and cost:
+
+| Effort level | Typical use |
+|--------------|-------------|
+| **Standard** | Everyday tasks; selects one model for each task. |
+| **High** | Substantial, well-scoped coding tasks where additional review may be worth the time and AI credits. |
+| **Max** | Tasks that benefit from deeper reasoning and more thorough analysis. |
+
+Fusion is separate from the agent, agent mode, and permissions you select. Higher effort or multiple model calls can take longer and consume more AI credits; always review the result. Available options depend on your account, settings, and organization policies. If Fusion is unavailable, you may see **Auto**, which selects a model for each request rather than orchestrating multiple models.
+
+To try it in this lab, select **Copilot Fusion** and **Standard** in the model picker, if available, then ask one of the project overview questions below. Compare its answer with an individual model if you wish.
+
+Learn more: [About Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion), [Use Copilot Fusion in VS Code](https://code.visualstudio.com/docs/agent-customization/language-models#_use-copilot-fusion), and [Auto Model Selection](https://docs.github.com/copilot/concepts/auto-model-selection).
 
 ### 🪙 Saving Tokens with Modes and Models
 
@@ -59,8 +107,9 @@ Using GitHub Copilot efficiently is not only about choosing a powerful model. It
 Use the modes according to the size and purpose of the task:
 
 - **Ask**: Use for focused questions, explanations, troubleshooting, and codebase exploration. Start here when you need information without making changes.
-- **Plan**: Use before a complex task to clarify requirements, identify affected files, and define implementation steps. A good plan can prevent repeated prompts and unnecessary revisions.
-- **Agent**: Use when the task requires coordinated changes, tool usage, or work across multiple files. Avoid using it for questions that Ask can answer directly.
+- **Agent + Plan**: Use before a complex task to clarify requirements, identify affected files, and define implementation steps. A good plan can prevent repeated prompts and unnecessary revisions.
+- **Agent + Interactive**: Use when the task requires coordinated changes, tool usage, or work across multiple files. Avoid using it for questions that Ask can answer directly.
+- **Agent + Autopilot**: Consider for well-defined tasks when you want the agent to keep working independently, while still respecting the selected permissions.
 
 Follow these practices to use tokens efficiently:
 
@@ -68,7 +117,7 @@ Follow these practices to use tokens efficiently:
 - Write clear prompts with the goal, constraints, and expected result in one request.
 - Ask focused follow-up questions instead of repeating the full original prompt.
 - Use a faster model for simple explanations and routine tasks; choose a model with stronger reasoning when the task involves architecture, debugging, or multiple dependencies.
-- Use Plan mode to break large requests into clear steps before asking Agent mode to implement them.
+- Use Plan to break large requests into clear steps, review the plan, and then choose whether to implement it.
 - Review Copilot's response before sending another request so you can refine the next prompt with specific feedback.
 
 
@@ -87,7 +136,7 @@ Try asking the same question to different models to compare their responses! Eac
 Let's start by getting a high-level understanding of what this application does.
 
 ### Instructions:
-1. Switch to "Ask" mode within GitHub Copilot Chat if you are not already in that mode.
+1. In GitHub Copilot Chat, choose the **Copilot** session target if necessary, then select **Ask** from the agent selector.
 2. Ask GitHub Copilot some questions to help you understand the application as it is currently working. 
 3. **Try different models**: Start with the default model, then experiment with others to see how their explanations differ
 
@@ -457,6 +506,7 @@ Congratulations! You've successfully used GitHub Copilot Chat in Ask mode to:
 3. Were there any areas where GitHub Copilot's explanations needed clarification or weren't accurate?
 4. **Model Comparison**: Which AI models did you try, and what differences did you notice in their responses?
 5. **Model Preferences**: Did you develop preferences for certain models for specific types of questions? Why?
+6. When would you choose **Ask**, **Agent + Plan**, or **Agent + Autopilot**? How do permissions affect what the agent can do without asking?
 
 ### Key Takeaways:
 - GitHub Copilot Chat can dramatically accelerate codebase onboarding

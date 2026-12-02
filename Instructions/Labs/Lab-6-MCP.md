@@ -91,33 +91,33 @@ The server should now be running and its tools should be available to Copilot. U
 
 ## Step 4: Verify the Connection with a Read-Only Request
 
-Use Agent mode because it can select and invoke MCP tools.
+Use the Agent with the Interactive workflow for the MCP activities in this exercise.
 
-1. Open GitHub Copilot Chat and select **Agent mode**.
+1. In a **Copilot** session, select **Agent** and choose **Interactive** in the agent mode control. Keep **Manual permissions** unless your instructor or organization directs otherwise.
 2. Ask Copilot to inspect the current repository without making changes:
 
    ```
    Using the GitHub MCP Server, list the open issues in this repository. Do not create, update, or close anything.
    ```
 
-3. Review the tool request before allowing it.
+3. If prompted, review the tool request before allowing it.
 4. Confirm that Copilot returns the repository's open Issues.
 
 This first request validates authentication, repository access, tool discovery, and the use of an external service without performing a write operation.
 
 ## Step 5: Create an Issue with MCP
 
-Writing data requires extra care. Review the title and body before allowing the tool call.
+Writing data requires extra care. Preview the intended Issue before authorizing its creation.
 
-1. Stay in Agent mode.
+1. Stay with Agent + Interactive.
 2. Enter the following prompt:
 
    ```
-   Using the GitHub MCP Server, create an issue in this repository titled "MCP Test Issue" with the body "This is a test issue created using MCP." Ask for confirmation before creating it.
+   Prepare an issue for this repository titled "MCP Test Issue" with the body "This is a test issue created using MCP." Show the target repository, title, and body. Do not create the issue or modify anything yet.
    ```
 
-3. Confirm the proposed repository, title, and body.
-4. Allow the tool call only after reviewing the details.
+3. Review the proposed repository, title, and body. Check the session's approvals before continuing if a separate tool approval is required: permission rules or saved approvals can allow tools to run without prompting, even with Manual permissions.
+4. Once satisfied, ask Copilot to create the reviewed Issue using the GitHub MCP Server. If prompted, inspect the tool call before allowing it.
 5. Open the repository's **Issues** tab on GitHub.com and verify that the Issue was created.
 
 The same workflow can be used for other GitHub operations, but you should always distinguish read-only requests from actions that create or modify data.
@@ -130,7 +130,7 @@ Microsoft Learn MCP provides current Microsoft documentation and code examples i
 2. Find the official **Microsoft Learn MCP Server** and review its publisher and capabilities.
 3. Install the server for your user profile or workspace.
 4. Trust and start the server when prompted.
-5. Open Copilot Chat in Agent mode.
+5. Open Copilot Chat with Agent + Interactive.
 6. Ask Copilot:
 
    ```
@@ -171,7 +171,7 @@ Confirm that you are signed in to the intended GitHub account and that the accou
 
 ### Copilot cannot find the tools
 
-Confirm that the server is running, Copilot Chat is in Agent mode, and the tools are enabled in the chat tool configuration. Restart the MCP server if its tools were added or changed.
+Confirm that the server is running, Copilot Chat has Agent selected, and the tools are enabled in the chat tool configuration. Restart the MCP server if its tools were added or changed.
 
 ### The Issue request is denied
 
@@ -202,14 +202,14 @@ You have now connected GitHub Copilot to external services through MCP. You prac
 ### Key Takeaways
 
 - MCP connects Copilot to external tools and services through a standard protocol.
-- Agent mode is the Copilot Chat mode used to invoke MCP tools in this exercise.
+- Agent + Interactive is the workflow used to invoke MCP tools in this exercise.
 - OAuth and secret inputs are safer than hardcoded credentials.
 - Server trust, permissions, and tool approval are part of the normal MCP workflow.
 - MCP servers can provide tools, resources, prompts, and interactive experiences.
 
 ## What's Next?
 
-In Exercise 7, you will customize Copilot with repository instructions, reusable prompt files, and custom chat modes.
+In Exercise 7, you will customize Copilot with repository instructions. Skills and Custom Agents follow in Exercises 8 and 9.
 
 #### You have successfully completed the lab.
 

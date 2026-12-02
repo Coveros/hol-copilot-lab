@@ -31,7 +31,7 @@ Before we start writing new tests, let's establish a baseline by running the exi
    ```
 2. Run the existing test suite to ensure everything is working:
    ```bash
-   npm test
+   npm run test:run
    ```
 3. Generate a coverage report to see which parts of the code need additional testing:
    ```bash
@@ -91,10 +91,10 @@ There are many other tests that we can write for `CartPage`. While we could cont
 - 🚀 **Efficiency**: Helps organize comprehensive test suites before you write them
 
 ### 🔍 Providing Context for Better Test Generation:
-GitHub Copilot automatically gathers context from several sources to understand your codebase:
+Depending on your session and settings, GitHub Copilot may gather context from several sources:
 - **Active editor**: The currently open file and your cursor position
 - **Selection**: Any highlighted/selected code in the editor
-- **Open tabs**: Files you have open in VS Code tabs
+- **Open tabs**: Files you have open in VS Code tabs, when supported
 - **Workspace**: Your project structure and related files
 
 However, for generating comprehensive unit tests, you should **explicitly provide context** about the component you're testing. Here's how to improve test generation for `CartPage`:
@@ -102,15 +102,15 @@ However, for generating comprehensive unit tests, you should **explicitly provid
 #### 📋 Best Practices for Test Context:
 
 1. **Open the source file**: Have `CartPage.tsx` open in a tab alongside your test file
-2. **Use file references**: Include `@CartPage.tsx` in your prompts to explicitly reference the component
+2. **Use file references**: Use `#` in the chat input to attach `CartPage.tsx` explicitly
 3. **Highlight relevant code**: Select specific methods or sections you want to test
 4. **Reference dependencies**: Mention related files like `CartContext.tsx` if your tests need to mock them
 
 **Learn More:** [VS Code Copilot Chat Context Documentation](https://code.visualstudio.com/docs/copilot/chat/copilot-chat-context)
 
 ### Instructions:
-1. Open GitHub Copilot Chat and switch to Plan mode
-2. Include `CartPage.tsx` in your context by opening it in a tab or referencing it in your prompt
+1. In a **Copilot** session, select **Agent**, then choose **Plan** from the agent mode control, or start the request with `/plan`.
+2. Explicitly attach or reference `CartPage.tsx` in your prompt so Copilot has the relevant context.
 3. Ask Copilot to identify uncovered conditions in `CartPage` and propose a test plan.
 
 <details>
@@ -139,7 +139,7 @@ However, for generating comprehensive unit tests, you should **explicitly provid
    - Ensure adherence to your project's coding standards
    - Validate that all edge cases are covered
 
-5. Run the newly-written tests to ensure they pass and verify the expected behavior. If any tests fail, ask Copilot in Ask mode to help diagnose and fix them.
+5. Run the newly-written tests to ensure they pass and verify the expected behavior. If any tests fail, use Ask to diagnose them and suggest fixes, then apply the fixes yourself.
 
 ### 🎁 Optional Task: Refine tests to handle an edge case that GitHub Copilot didn't cover initially
 
@@ -196,7 +196,7 @@ Great work! You've successfully used GitHub Copilot's Autocomplete and Plan mode
 
 ## 🚀 Next Steps
 
-In Exercise 4, we'll explore GitHub Copilot's **Agent mode** to tackle more complex, multi-file tasks like implementing the complete shopping cart feature with database integration, API endpoints, and frontend components.
+In Exercise 4, we'll use the **Agent** with Plan and Interactive workflows to improve test coverage across multiple files.
 
 #### You have successfully completed the lab.
 

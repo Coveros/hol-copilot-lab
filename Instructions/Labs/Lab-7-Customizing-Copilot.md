@@ -52,7 +52,7 @@ The recommended repository-wide file for GitHub Copilot is `.github/copilot-inst
 - Run application commands from the eCommApp directory.
 - Preserve existing component, routing, context, and CSS patterns unless the task requires a change.
 - Review generated changes and validate them with the appropriate tests, lint, or build commands.
-- Use Ask for exploration, Plan for analysis, and Agent for approved implementation work.
+- Use Ask for exploration and Agent with Plan for planning or Interactive for approved implementation work.
 - Do not commit credentials, tokens, or other secrets.
 ```
 
@@ -64,14 +64,14 @@ Repository-wide instructions are similar in purpose to Claude Code's `CLAUDE.md`
 
 Test whether Copilot applies the new project context.
 
-1. Select **Ask mode**.
+1. In a Copilot session, select **Ask** from the agent selector.
 2. Ask:
 
    ```text
    Summarize this repository's application architecture and list the commands used to build, test, and lint it. Follow the repository instructions and cite the relevant files.
    ```
 
-3. Select **Plan mode**.
+3. Select **Agent**, then choose **Plan** from the agent mode control, or start the next request with `/plan`.
 4. Ask:
 
    ```text
@@ -85,18 +85,19 @@ Test whether Copilot applies the new project context.
 
 Custom Instructions can guide workflows that use tools or make changes. They do not replace permissions or human approval.
 
-1. Switch to **Agent mode**.
+1. Select **Interactive** in the agent mode control to continue with Agent.
 2. Ask Copilot to review the implementation plan from Step 2.
-3. Before allowing any edit, confirm that the Agent follows the project conventions and validation requirements from `.github/copilot-instructions.md`.
-4. If the GitHub MCP Server from Lab 6 is available, ask Copilot to create an Issue based on the approved plan:
+3. Review the Agent's proposed work against `.github/copilot-instructions.md`. If prompted to approve an edit, inspect it before allowing it.
+4. If the GitHub MCP Server from Lab 6 is available, ask Copilot to prepare an Issue based on the approved plan:
 
    ```text
-   Using the GitHub MCP Server, create an issue titled "Product Listing Improvement Plan". Include the approved plan, acceptance criteria, testing approach, and risks. Ask for confirmation before creating it.
+   Prepare an issue titled "Product Listing Improvement Plan". Include the approved plan, acceptance criteria, testing approach, and risks. Show the target repository and proposed content; do not create the issue or modify anything yet.
    ```
 
-5. Review the Issue after creation and verify that the instructions influenced its format and content.
+5. Review the proposed Issue and check the session's approvals if a separate tool approval is required. Permission rules or saved approvals can allow tools to run without prompting.
+6. Once satisfied, ask Copilot to create the reviewed Issue using the GitHub MCP Server. Inspect any approval prompt, then review the created Issue and verify that the instructions influenced its content.
 
-The Agent and MCP server are execution mechanisms. The instructions provide reusable project context, while the user remains responsible for approving tool calls and reviewing results.
+The Agent and MCP server are execution mechanisms. The instructions provide reusable project context, while the user remains responsible for reviewing results and any tool calls that require approval.
 
 ## Step 4: Optional Path-Specific Instructions
 
@@ -140,7 +141,7 @@ Before completing this exercise, confirm that:
 
 - `.github/copilot-instructions.md` exists and describes the project accurately.
 - Ask and Plan responses reflect the repository instructions.
-- Agent and MCP workflows use the instructions without bypassing approval.
+- Agent and MCP workflows use the instructions without overriding configured permissions.
 - The optional `frontend.instructions.md` file uses a valid `applyTo` pattern.
 - You understand that Skills are covered in Lab 8 and Custom Agents are covered in Lab 9.
 

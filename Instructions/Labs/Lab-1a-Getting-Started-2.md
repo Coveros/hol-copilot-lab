@@ -15,7 +15,7 @@ Through a series of guided, real-world exercises, you will learn how to:
 - Understand GitHub Copilot's role across all phases of the SDLC.
 - Plan new features and define success criteria with GitHub Copilot.
 - Use AI-powered code completions directly within the IDE.
-- Use GitHub Copilot Chat in Ask, Plan, and Agent modes.
+- Use Ask and Agent in GitHub Copilot Chat, including the Plan workflow.
 - Delegate tasks to GitHub Copilot Coding Agent when your account and repository policies support it.
 - Review AI-generated code and test changes.
 - Detect and address security concerns with Copilot and GitHub security tools.
@@ -94,7 +94,7 @@ Recent versions of Visual Studio Code may include GitHub Copilot Chat and Agent 
 
 1. Open the Chat or Agents view in VS Code.
 2. Sign in with the same personal GitHub account used to create the repository.
-3. Confirm that Copilot is available and that Ask, Plan, and Agent modes are shown.
+3. Confirm that Copilot is available. In a **Copilot** session, look for **Ask** and **Agent** in the agent selector; with Agent selected, look for **Plan** in the agent mode control or use `/plan`. Review the separate permissions control.
 4. If Copilot is not available, open the **Extensions** view and search for **GitHub Copilot**.
 5. Install or enable the official GitHub Copilot extension, then reopen the Chat view.
 6. If a later exercise requires GitHub Issues or Pull Requests integration, install the separate **GitHub Pull Requests and Issues** extension as needed.
