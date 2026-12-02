@@ -6,21 +6,21 @@
 
 By the end of this exercise, you will:
 - Understand what GitHub Copilot Agent mode is and when to use it
-- Learn how Agent mode differs from Chat and Edit modes
-- Experience how Agent mode autonomously makes changes across multiple files
+- Distinguish the Agent from Ask and its Interactive, Plan, and Autopilot workflows
+- Experience how the Agent can make changes across multiple files
 - Use Agent mode to achieve a specific, measurable goal (80%+ code coverage)
 - Observe and understand Agent mode's decision-making process
 - Apply best practices for delegating complex tasks to AI agents
 
 ## 🤖 What is GitHub Copilot Agent Mode?
 
-GitHub Copilot Agent mode represents a significant evolution in AI-assisted development. Unlike Chat mode (conversational) or Edit mode (targeted changes), **Agent mode operates autonomously to achieve larger, goal-oriented tasks**.
+In a Copilot session, **Ask** answers questions without changing project files, while **Agent** can use tools to implement and validate changes. With Agent selected, **Interactive** supports step-by-step collaboration, **Plan** prepares a plan for review before implementation, and **Autopilot** continues working across turns within the selected permissions. This exercise uses Plan followed by Interactive. See [Exercise 2](Lab-2-Understanding-Project.md) for the controls and permissions overview.
 
 ### Key Features:
 - 🎯 **Goal-Oriented**: Works toward specific, measurable objectives
-- 🔄 **Autonomous Operation**: Makes decisions and changes without constant guidance  
-- 📁 **Multi-File Awareness**: Understands and modifies multiple files simultaneously
-- 🧠 **Advanced Models**: Leverages premium AI models for complex reasoning
+- 🔄 **Tool-Assisted Execution**: Can make decisions and changes while you guide and review the work
+- 📁 **Multi-File Awareness**: Can inspect and modify multiple related files
+- 🧠 **Model Choice**: Uses the available model or routing option selected for the task
 - 📊 **Progress Tracking**: Monitors and reports progress toward goals
 - 🔍 **Context Understanding**: Maintains awareness of project structure and dependencies
 
@@ -31,8 +31,19 @@ GitHub Copilot Agent mode represents a significant evolution in AI-assisted deve
 - ✅ Complex code migrations or upgrades
 - ✅ Comprehensive documentation generation
 
-### Billing Considerations:
-When you use Copilot agent mode, each prompt you enter counts as one premium request, multiplied by the model’s multiplier. For example, if you're using an included model—which has a multiplier of 0—your prompts won’t consume any premium requests. Copilot may take several follow-up actions to complete your task, but these follow-up actions do not count toward your premium request usage. Only the prompts you enter are billed—tool calls or background steps taken by the agent are not charged.
+### Using Agent Mode Efficiently:
+Agent mode can perform several actions autonomously, so the quality of the initial prompt and the context you provide have a direct impact on the efficiency of the session. A clear goal helps the Agent spend fewer turns clarifying requirements or correcting avoidable misunderstandings.
+
+Follow these practices to use Agent mode efficiently:
+
+- Use Plan mode first to define the scope, affected files, implementation steps, and validation criteria.
+- Include the approved plan, relevant constraints, and expected outcome in the Agent prompt.
+- Provide only the context the Agent needs, such as coverage results, related files, and project conventions.
+- Ask the Agent to work toward a measurable goal and to verify the result with tests or coverage reports.
+- Avoid interrupting the Agent with repeated instructions while it is working through the approved plan.
+- If the task is too large, divide it into smaller goals so each session has a clear scope.
+- Choose a model appropriate to the task: faster models for straightforward work and stronger reasoning models for complex debugging or architectural decisions.
+- Review the Agent's progress and results before sending a follow-up prompt, then provide specific feedback instead of repeating the original request.
 
 ## 🍎 Scenario: Boosting The Daily Harvest's Test Coverage
 
@@ -54,7 +65,7 @@ Before we delegate to the Agent, let's understand our starting point.
 ### Instructions:
 1. **Run the existing test suite** to see current coverage (make sure you're in the **eCommApp** directory first):
    ```bash
-   npm test -- --coverage
+   npm run test:coverage
    ```
 
 2. **Review the coverage report** that displays in the terminal. Note:
@@ -64,20 +75,40 @@ Before we delegate to the Agent, let's understand our starting point.
 
 3. **Note** the current coverage percentage - you'll compare this to the final result!
 
-## 🤖 Step 2: Activating Agent Mode
+## 🧭 Step 2: Creating a Plan for the Agent
+
+Before delegating the work, use Plan mode to turn the coverage results into a focused implementation strategy.
+
+### Instructions:
+
+1. In a **Copilot** session, select **Agent**, then choose **Plan** from the agent mode control, or start the request with `/plan`.
+2. Provide the current coverage results and ask for a short plan that identifies the highest-impact files and test scenarios needed to reach 80% coverage.
+
+<details>
+<summary>Sample Plan Prompt</summary>
+
+```
+Based on the current coverage results, create an implementation plan to reach at least 80% overall coverage. Prioritize the highest-impact files and business logic. Identify the tests to add, but do not modify any files.
+```
+
+</details>
+
+3. Review the plan and note any adjustments needed before implementation.
+
+## 🤖 Step 3: Activating Agent Mode
 
 Now let's put the Agent to work on our coverage goal.
 
 ### Instructions:
 
-1. **Switch to Agent mode** in GitHub Copilot Chat by selecting 'Agent' from the dropdown underneath the prompt text area
-2. **Provide your goal-oriented prompt** (example below):
+1. Review the plan. If offered, choose **Approve Plan Only**, then select **Interactive** in the agent mode control. Alternatively, an implementation action on the review card can start the work directly; if you use it, skip the next prompt if implementation has already started.
+2. **Provide your goal-oriented prompt** and include or reference the approved plan (example below):
 
 <details>
 <summary>Sample Agent Prompt</summary>
 
 ```
-I need you to help me achieve 80% code coverage for The Daily Harvest project. Please:
+I need you to help me achieve 80% code coverage for The Daily Harvest project. Use the approved plan below and:
 
 1. Analyze the current test coverage across all files
 2. Identify components, functions, and modules that lack adequate testing
@@ -86,18 +117,21 @@ I need you to help me achieve 80% code coverage for The Daily Harvest project. P
 5. Make sure all tests pass and actually improve coverage
 6. Continue working until we reach at least 80% overall coverage
 
-Please work autonomously and let me know your progress as you go. Focus on business logic, utility functions, and React components first.
+Work step by step and let me know your progress as you go. Focus on business logic, utility functions, and React components first.
+
+Approved plan:
+[Paste the Plan mode response here]
 ```
 
 </details>
 
-3. **Submit the prompt** and let the Agent begin working.
+3. **Submit the prompt** and let the Agent begin working. Notice how Plan helped structure the task before Interactive implementation.
 
-## 👀 Step 3: Observing Agent Mode in Action
+## 👀 Step 4: Observing Agent Mode in Action
 
-This is where Agent mode truly shines! Watch as it works autonomously, **behaving like a real developer** working toward your goal.
+Watch the Agent work toward your goal, and provide guidance or review requests as needed.
 
-### What You'll Observe:
+### What You May Observe:
 
 **🔍 Analysis Phase:**
 - Agent examines your project structure like a developer would
@@ -107,15 +141,14 @@ This is where Agent mode truly shines! Watch as it works autonomously, **behavin
 
 **⚡ Execution Phase:**
 - Creates new test files or enhances existing ones across multiple components
-- **Runs tests automatically** to verify its work (you may see permission prompts)
-- Writes tests for multiple components simultaneously with awareness of dependencies
+- **Runs tests** to verify its work, subject to permissions
+- Writes tests for multiple components with awareness of dependencies
 - Makes real-time adjustments based on test results and build feedback
 
 **🔧 Self-Healing Capabilities:**
-- **Automatically fixes build failures** it encounters during development
-- **Resolves test failures** by analyzing error messages and adjusting code
-- **Handles dependency issues** by installing missing packages or adjusting imports
-- **Iterates on solutions** when initial attempts don't work, just like a human developer would
+- **Investigates build and test failures** and may propose or make corrections
+- **Identifies dependency issues** and may request changes or package installation
+- **Iterates on solutions** when initial attempts don't work, subject to permissions and user guidance
 
 **📊 Progress Reporting:**
 - Updates you on coverage improvements with specific metrics
@@ -124,12 +157,12 @@ This is where Agent mode truly shines! Watch as it works autonomously, **behavin
 - Shows you its decision-making process and next steps
 
 ### Instructions:
-1. **Monitor the Agent's work** - don't interrupt unless there's an error
-   - If GitHub Copilot times out, simply restart the analysis
-   - **Click "Allow" when prompted** - the Agent will ask permission before running tests or terminal commands for safety
-   - You might need to press `Ctrl+C` to stop the test execution process before the Agent will continue working
+1. **Monitor the Agent's work** and provide feedback when needed.
+   - If GitHub Copilot times out, review its progress before asking it to continue.
+   - When prompted, review the tool, command, and target before approving or declining. Approval behavior depends on your permission level, rules, and saved approvals; not every command prompts.
+   - Keep **Manual permissions** for this exercise unless your instructor or organization directs otherwise.
 2. **Watch the file explorer** - you'll see new test files being created in real-time
-3. **Check the Agent's status updates** - it will report progress toward the 80% goal with detailed feedback
+3. **Check the Agent's status updates** and ask for coverage results if they are not reported
 4. **Note the multi-file coordination** - observe how it handles dependencies between tests and maintains project consistency
 5. **Observe the self-healing** - watch how it responds to and fixes any build or test failures it encounters
 6. **You're always in control** - remember that you can:
@@ -141,7 +174,7 @@ This is where Agent mode truly shines! Watch as it works autonomously, **behavin
 Additional information can be found in the [GitHub Copilot Agent Mode blog post](https://github.blog/ai-and-ml/github-copilot/agent-mode-101-all-about-github-copilots-powerful-mode/) and the [Visual Studio Code Documentation](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode).
 
 
-## 🔧 Step 4: Reviewing and Refining Agent Results
+## 🔧 Step 5: Reviewing and Refining Agent Results
 
 The Agent will work toward the 80% goal, but you should review its work.
 
@@ -149,7 +182,7 @@ The Agent will work toward the 80% goal, but you should review its work.
 
 1. **Run coverage again** to verify the improvement:
    ```bash
-   npm test -- --coverage
+   npm run test:coverage
    ```
 
 2. **Compare before/after results:**
@@ -172,7 +205,7 @@ The Agent will work toward the 80% goal, but you should review its work.
 
     </details>
 
-## 🎯 Step 5: Understanding Agent Decision-Making
+## 🎯 Step 6: Understanding Agent Decision-Making
 
 Let's gain insight into how the Agent approached this complex task.
 
@@ -210,7 +243,7 @@ Based on this exercise, here are key practices for effective Agent usage:
 ### ✅ Do:
 - **Set clear, measurable goals** (like "80% coverage")
 - **Provide context** about project conventions and requirements
-- **Let the Agent work autonomously** - avoid micro-managing
+- **Let the Agent work through focused steps** - provide feedback when needed
 - **Review results** before considering the task complete
 - **Ask for explanations** to understand the Agent's reasoning
 
@@ -245,7 +278,7 @@ Congratulations! You've successfully used GitHub Copilot Chat in Agent mode to a
 2. How would Agent mode change your approach to large refactoring tasks?
 3. What types of development goals would you delegate to Agent mode in real projects?
 4. How did the Agent's autonomous approach compare to your manual development process?
-5. Which mode of GitHub Copilot (Autocomplete, Edit, Chat, Agent) do you find most useful for different scenarios?
+5. When would you use Autocomplete, Ask, or Agent with Plan, Interactive, or Autopilot?
 
 ### Key Takeaways:
 - Agent mode is particularly effective for complex, multi-file tasks that require a high level of coordination and autonomy.
@@ -256,6 +289,12 @@ Congratulations! You've successfully used GitHub Copilot Chat in Agent mode to a
 
 In Exercise 5, we'll take things further by exploring how GitHub Copilot Coding Agent can work autonomously in the background to assist with your coding tasks directly from a GitHub Issue. 
 
-#### You have successfully completed the lab. Click on **Next >>** to continue to the next lab.
+#### You have successfully completed the lab.
 
-![](../../media/next-page.png)
+<table align="center">
+   <tr>
+      <td><a href="Lab-3-Code-Editing.md"><strong>&larr; Previous Lab</strong></a></td>
+      <td>&nbsp;&nbsp;&nbsp;</td>
+      <td><a href="Lab-5-Agentic-Coding.md"><strong>Next Lab &rarr;</strong></a></td>
+   </tr>
+</table>
