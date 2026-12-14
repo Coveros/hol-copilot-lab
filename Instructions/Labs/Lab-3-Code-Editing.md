@@ -161,19 +161,21 @@ Let's use GitHub Copilot to review and improve our test quality.
 
 Ask GitHub Copilot to review your unit tests and make suggestions for improvement. Consider implementing its suggestions if you have time.
 
-```
-@workspace Do these tests follow testing best practices? Check the following and suggest improvements if needed.
-- Clear and descriptive test names
-- Single responsibility per test
-- Clear arrange-act-assert structure
-- Single assertion per test (when appropriate)
-- Appropriate use of mocks/stubs
-- Good error messages
-- Good test data setup
-- Proper error handling
-- Performance considerations
-- Maintainable test structure
-```
+<details>
+  <summary>Example Prompt</summary>
+
+      @workspace Do these tests follow testing best practices? Check the following and suggest improvements if needed.
+      - Clear and descriptive test names
+      - Single responsibility per test
+      - Clear arrange-act-assert structure
+      - Single assertion per test (when appropriate)
+      - Appropriate use of mocks/stubs
+      - Good error messages
+      - Good test data setup
+      - Proper error handling
+      - Performance considerations
+      - Maintainable test structure
+</details>
 
 ## 🏆 Exercise Wrap-up
 
