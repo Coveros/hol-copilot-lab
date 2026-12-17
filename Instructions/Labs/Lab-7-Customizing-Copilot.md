@@ -2,7 +2,7 @@
 
 #### Duration: 30 minutes
 
-## Learning Objectives
+## 🎯 Learning Objectives
 
 By the end of this exercise, you will be able to:
 
@@ -14,13 +14,13 @@ By the end of this exercise, you will be able to:
 
 > **Scope:** This Lab focuses only on Custom Instructions. Skills are introduced in Lab 8, and Custom Agents are introduced in Lab 9.
 
-## Scenario: Making Project Guidance Consistent
+## 🍎 Scenario: Making Project Guidance Consistent
 
 The Daily Harvest team uses GitHub Copilot for features, tests, bug fixes, and documentation. As usage grows, developers repeatedly provide the same project conventions, tool preferences, and response expectations in new conversations.
 
 Custom Instructions solve this problem by keeping broadly applicable project context in a versioned file. Copilot can then use the same guidance across different conversations and workflows.
 
-## What Are Custom Instructions?
+## 📝 What Are Custom Instructions?
 
 Custom Instructions are Markdown files that describe project context, conventions, and rules for Copilot. They are different from Skills and Custom Agents:
 
@@ -153,14 +153,14 @@ Before completing this exercise, confirm that:
 4. What information should not be placed in an instruction file?
 5. Why should Skills and Custom Agents be taught separately from general instructions?
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - `.github/copilot-instructions.md` provides reusable project-wide context for GitHub Copilot.
 - `*.instructions.md` files apply focused guidance to matching files or contexts.
 - Instructions guide Copilot but do not replace permissions, approvals, tests, or human review.
 - Skills and Custom Agents are separate extensions covered in the following Labs.
 
-## What's Next?
+## 🔮 What's Next?
 
 In Lab 8, you will create reusable Skills for frontend development and unit testing. In Lab 9, you will create Custom Agents that use those Skills.
 
