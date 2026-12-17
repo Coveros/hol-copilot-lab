@@ -2,7 +2,7 @@
 
 #### Duration: 30 minutes
 
-## Learning Objectives
+## 🎯 Learning Objectives
 
 By the end of this exercise, you will be able to:
 
@@ -14,11 +14,11 @@ By the end of this exercise, you will be able to:
 - Connect Copilot to Microsoft Learn for documentation research.
 - Apply basic security and troubleshooting practices when using MCP servers.
 
-## Scenario: Reducing Context Switching
+## 🍎 Scenario: Reducing Context Switching
 
 The Daily Harvest team frequently switches between Visual Studio Code and GitHub.com to inspect repositories, read Issues, and look up documentation. MCP can connect Copilot to external services so that you can work with those services from the IDE.
 
-## What Is MCP?
+## 🤖 What Is MCP?
 
 [Model Context Protocol](https://modelcontextprotocol.io/) is an open standard for connecting AI applications to external tools and data sources. In this exercise:
 
@@ -155,7 +155,7 @@ GitHub MCP and Microsoft Learn MCP are independent servers. Use the server that 
 - Use a focused prompt and avoid repeating the entire task after each tool result.
 - Limit enabled tools when possible; fewer tools reduce unnecessary context and make tool selection clearer.
 
-## Troubleshooting
+## ⚠️ Troubleshooting
 
 ### The server does not appear
 
@@ -187,7 +187,7 @@ Open the [MCP Registry](https://github.com/mcp) or the VS Code MCP gallery and i
 - Does it support workspace or user-level configuration?
 - How would you limit its access to the minimum required?
 
-## Exercise Wrap-up
+## 🔮 Exercise Wrap-up
 
 You have now connected GitHub Copilot to external services through MCP. You practiced installation, authentication, tool verification, read-only requests, write approval, documentation research, and troubleshooting.
 
@@ -207,7 +207,7 @@ You have now connected GitHub Copilot to external services through MCP. You prac
 - Server trust, permissions, and tool approval are part of the normal MCP workflow.
 - MCP servers can provide tools, resources, prompts, and interactive experiences.
 
-## What's Next?
+## 🚀 What's Next?
 
 In Exercise 7, you will customize Copilot with repository instructions. Skills and Custom Agents follow in Exercises 8 and 9.
 
