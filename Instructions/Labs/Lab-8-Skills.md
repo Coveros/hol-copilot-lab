@@ -2,7 +2,7 @@
 
 #### Duration: 45 minutes
 
-## Learning Objectives
+## 🎯 Learning Objectives
 
 By the end of this exercise, you will be able to:
 
@@ -13,7 +13,7 @@ By the end of this exercise, you will be able to:
 - Invoke both Skills against a real component in the Daily Harvest application.
 - Prepare Skills to be reused by specialized Agents in Exercise 9.
 
-## Scenario: Making Team Expertise Reusable
+## 🍎 Scenario: Making Team Expertise Reusable
 
 The Daily Harvest team has already explored Copilot modes, MCP servers, and custom instructions. The team now wants to capture repeatable expertise without adding every rule to the instructions that Copilot reads for every task.
 
@@ -260,7 +260,7 @@ Before continuing to Exercise 9, confirm that:
 4. What should an Agent add beyond the reusable instructions in a Skill?
 5. How could these Skills reduce repeated context in future tasks?
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Skills package reusable workflows for focused types of work.
 - Skill descriptions are part of their discovery mechanism.
@@ -268,7 +268,7 @@ Before continuing to Exercise 9, confirm that:
 - Reviewing generated Skills is as important as reviewing generated code.
 - Well-scoped Skills can be loaded by multiple specialized Agents.
 
-## What's Next?
+## 🔮 What's Next?
 
 In Exercise 9, you will create specialized Agents that use the `dev-front` and `dev-qa` Skills to coordinate frontend development and testing.
 
