@@ -2,7 +2,7 @@
 
 #### Duration: 45 minutes
 
-## Learning Objectives
+## 🎯 Learning Objectives
 
 By the end of this exercise, you will be able to:
 
@@ -25,7 +25,7 @@ Complete Exercise 8 first. The following Skills must already exist:
 
 This exercise does not recreate those Skills. The Agents created here reference them so that frontend and QA guidance remains in one reusable location.
 
-## What Is a Custom Agent?
+## 🤖 What Is a Custom Agent?
 
 A Custom Agent is a reusable role for GitHub Copilot Chat. It combines a focused set of instructions with a selected set of tools and can delegate a bounded task to another Agent through the `agent` tool.
 
@@ -323,7 +323,7 @@ Before completing this exercise, confirm that:
 4. Which parts of your approved task belonged to `dev-front-ag`, and which belonged to `dev-qa-ag`?
 5. How could you create a read-only review Agent for a future workflow?
 
-## Key Takeaways
+## 💡 Key Takeaways
 
 - Custom Agents package a role, instructions, tools, and workflow transitions.
 - Skills remain the reusable source of truth for specialized procedures.
@@ -331,11 +331,11 @@ Before completing this exercise, confirm that:
 - Least-privilege tools reduce accidental changes.
 - Agents must be reviewed and validated like any other generated code.
 
-## What's Next?
+## 🔮 What's Next?
 
 You have completed the current GitHub Copilot training sequence. Continue by adapting the `dev-front-ag` and `dev-qa-ag` workflows to other components and features in The Daily Harvest project.
 
-#### CONGRATS \o/ | You have successfully completed the labs.
+#### Congratulations! You have successfully completed the labs.
 
 <table align="center">
   <tr>
